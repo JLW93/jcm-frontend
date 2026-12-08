@@ -1,0 +1,7 @@
+{
+  "name": "jcm-frontend",
+  "private": true,
+  "dependencies": {
+    "nodemailer": "^10.6.5"
+  }
+}

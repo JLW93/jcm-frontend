@@ -1,126 +1,70 @@
-const galleryImgs = document.querySelectorAll('.gallery-img');
+// ---------- Gallery modal ----------
 const modal = document.querySelector('.modal');
-const modalImg = document.querySelector('.modal-content');
-const closeButton = document.querySelector('.close');
-const backDrop = document.querySelector('.modal-overlay');
+const modalImg = modal.querySelector('.modal-content');
 
-for (let img of galleryImgs) {
-    img.addEventListener('click', () => {
-        modal.style.display = 'block';
-        modalImg.src = img.src;
-    });
-}
-
-closeButton.addEventListener('click', closeModal)
-
-backDrop.addEventListener('click', closeModal)
-
-function closeModal() {
+const closeModal = () => {
     modal.style.display = 'none';
-}
+};
 
-function toServices() {
-    let e = document.getElementById('services');
-    e.scrollIntoView({
-        block: 'start',
-        behavior: 'smooth',
-        inline: 'center'
+document.querySelectorAll('.gallery-img').forEach((img) => {
+    img.addEventListener('click', () => {
+        modalImg.src = img.src;
+        modalImg.alt = img.alt;
+        modal.style.display = 'block';
     });
-}
+});
 
-function toGallery() {
-    let e = document.getElementById('gallery');
-    e.scrollIntoView({
-        block: 'start',
-        behavior: 'smooth',
-        inline: 'center'
-    });
-}
+modal.querySelector('.close').addEventListener('click', closeModal);
+modal.querySelector('.modal-overlay').addEventListener('click', closeModal);
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+});
 
-function toContact() {
-    let e = document.getElementById('contact');
-    e.scrollIntoView({
-        block: 'start',
-        behavior: 'smooth',
-        inline: 'center'
-    });
-}
+// ---------- Contact form ----------
+const MESSAGE_LIMIT = 200;
+const form = document.getElementById('contactForm');
+const submitButton = form.querySelector('button[type="submit"]');
+const otherService = document.getElementById('other_service');
+const messageInput = document.getElementById('message');
+const messageLimit = document.getElementById('messageLimit');
 
-function toTop() {
-    let e = document.getElementById('nav');
-    e.scrollIntoView({
-        block: 'start',
-        behavior: 'smooth',
-        inline: 'center'
-    });
-}
+// A message is required when "Other Service" is checked.
+const syncMessageRequired = () => {
+    messageInput.required = otherService.checked;
+    messageInput.placeholder = `Message (${otherService.checked ? 'required' : 'optional'})`;
+};
 
-const otherService = document.querySelector('#other_service');
-const messageInput = document.querySelector('#message');
+const updateMessageCounter = () => {
+    messageLimit.textContent = `${MESSAGE_LIMIT - messageInput.value.length}/${MESSAGE_LIMIT}`;
+};
 
-otherService.addEventListener('click', function() {
-    if(!messageInput.hasAttribute("required")) {
-        messageInput.setAttribute("required", "");
-        messageInput.setAttribute("placeholder", "Message (required)");
-    } else {
-        messageInput.removeAttribute("required", "");
-        messageInput.setAttribute("placeholder", "Message (optional)");
-    }
-})
-
-const form = document.querySelector('#contactForm');
-const port = 3000;
-const url = `https://ginger-honey-grease.glitch.me`
+otherService.addEventListener('change', syncMessageRequired);
+messageInput.addEventListener('input', updateMessageCounter);
 
 form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const formData = new FormData(e.target);
-    const selectedServices = Array.from(formData.getAll('type_of_service'));
-    const data = Object.fromEntries(formData.entries());
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData);
+    data.type_of_service = formData.getAll('type_of_service');
 
-    Object.assign(data, {type_of_service: selectedServices});
-
-    const trimmedFirst = data.first_name.slice(0,15);
-    const trimmedLast = data.last_name.slice(0,15);
-    const trimmedEmail = data.email.slice(0,30);
-    const trimmedMessage = data.message.slice(0,200);
-
-    Object.assign(data, {first_name: trimmedFirst});
-    Object.assign(data, {last_name: trimmedLast});
-    Object.assign(data, {email: trimmedEmail});
-    Object.assign(data, {message: trimmedMessage});
-
+    submitButton.disabled = true;
     try {
-        const response = await fetch(`${url}/api/sendmail`, { // replace '/api/data' with url for backend API
+        const response = await fetch('/api/sendmail', {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data),
         });
+        if (!response.ok) throw new Error(`Request failed: ${response.status}`);
 
-        if (response.ok) {
-            // success code, maybe an alert to let the user know that the message sent?
-            if(!alert('Message sent! We will contact you soon!')){window.location.reload();}
-        } else {
-            // error code, maybe try to give different errors depending on the situation?
-            alert('Message failed to send. Please try again.')
-        }
+        alert('Message sent! We will contact you soon!');
+        form.reset();
+        syncMessageRequired();
+        updateMessageCounter();
     } catch (error) {
-        // error code for network or other errors
+        console.error(error);
+        alert('Message failed to send. Please try again.');
+    } finally {
+        submitButton.disabled = false;
     }
 });
-
-const messageTextArea = document.querySelector('.message-input');
-const messageLimit = document.querySelector('#messageLimit');
-
-messageTextArea.addEventListener('keyup', function() {
-    let messageLength = messageTextArea.value.length;
-    console.log(messageLength);
-    let messageRemaining = 200 - messageLength;
-    console.log(`Remaining: ${messageRemaining}`);
-
-    messageLimit.innerHTML = `${messageRemaining}/200`;
-
-})

@@ -1,9 +1,6 @@
-[[redirects]]
-    from = "/*"
-    to = "/index.html"
-    status = 200
+[build]
+    publish = "."
+    functions = "netlify/functions"
 
-[[headers]]
-    for = "/*"
-    [headers.values]
-    Access-Control-Allow-Origin = "https://www.jcmlawn.com"
+[functions]
+    node_bundler = "esbuild"

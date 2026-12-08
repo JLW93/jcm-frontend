@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en-US">
     <head>
+        <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="description" content="JCM Lawn Services offers professional lawn care and maintenance, landscaping, pool installation, and other services in Shepherdsville, Kentucky. Contact us for a quote or schedule a service.">
+        <title>JCM Lawn Services - Professional Lawn Maintenance and Landscaping</title>
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -10,25 +12,33 @@
         <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
         <meta name="msapplication-TileColor" content="#da532c">
         <meta name="theme-color" content="#ffffff">
-        <title>JCM Lawn Services - Professional Lawn Maintenance and Landscaping</title>
+        <link rel="preload" as="image" href="assets/images/hero.webp" type="image/webp">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="main.css">
+        <script src="index.js" defer></script>
     </head>
     <body>
+        <!-- Reusable icons -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+            <symbol id="icon-phone" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+            </symbol>
+        </svg>
+
         <div class="mobile-container">
             <!-- navbar -->
             <section>
                 <nav id="nav" class="navbar row">
                     <img src="assets/images/logo.png" class="logo" alt="JCM Lawn Services Logo">
                     <ul class="nav">
-                        <li><a href="javascript:toServices()" tabindex="1">Services</a></li>
-                        <li><a href="javascript:toGallery()" tabindex="1">Our Work</a></li>
-                        <li><a href="javascript:toContact()" tabindex="1">Contact</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#gallery">Our Work</a></li>
+                        <li><a href="#contact">Contact</a></li>
                     </ul>
                     <div class="hide nav-phone">
-                        <i class="fa-solid fa-phone"></i> (502) 537-5822
+                        <svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg>&nbsp;(502) 537-5822
                     </div>
                 </nav>
             </section>
@@ -42,7 +52,7 @@
                     </div>
                     <div class="hero-subtext">
                         <p>
-                            Offering services such as lawn care and maintenance, landscaping, swimming pool installation, privacy fence construction, land clearing, etc. 
+                            Offering services such as lawn care and maintenance, landscaping, swimming pool installation, privacy fence construction, land clearing, etc.
                         </p>
                         <br>
                         <p>
@@ -50,7 +60,7 @@
                         </p>
                     </div>
                     <div class="hero-button">
-                        <a href="javascript:toContact()" type="button" class="btn" tabindex="2">Request an Estimate</a>
+                        <a href="#contact" class="btn">Request an Estimate</a>
                     </div>
                 </div>
             </section>
@@ -59,35 +69,28 @@
                 <div class="services column">
                     <img src="assets/images/wave.svg" class="wave" alt="">
                     <h2>Services:</h2>
-                        <div class="services-grid">
-                            <!-- Icons -->
-                            <div class="grid-icon-1"><img src="assets/images/grass-icon.png" class="grid-icon" alt="Grass Icon"></div>
-                            <div class="grid-icon-2"><img src="assets/images/land-icon.png" class="grid-icon" alt="Land Icon"></div>
-                            <div class="grid-icon-3"><img src="assets/images/wall-icon.png" class="grid-icon" alt="Wall Icon"></div>
-                            <div class="grid-icon-4"><img src="assets/images/Water_Drop.svg" class="grid-icon" alt="Water Drop Icon"></div>
-                            <div class="grid-icon-5"><i class="fa-solid fa-tractor grid-icon"></i></div>
-
-                            <!-- Services -->
-                            <h3 class="grid-title-1">Lawn Maintenance</h3>
-                            <h3 class="grid-title-2">Land Clearing</h3>
-                            <h3 class="grid-title-3">Retaining Wall Construction</h3>
-                            <h3 class="grid-title-4">Pool Installation</h3>
-                            <h3 class="grid-title-5">Other Services by Request</h3>
-
-                            <!-- Lists -->
-                            <!-- <div class="grid-description-1">
-                                <ul class="grid-list">
-                                    <li>Landscaping</li>
-                                    <li>Lawn Mowing</li>
-                                </ul>
-                            </div>
-                            <div class="grid-description-4">
-                                <ul class="grid-list">
-                                    <li>In-ground</li>
-                                    <li>Above-ground</li>
-                                </ul>
-                            </div> -->
+                    <div class="services-grid">
+                        <!-- Icons -->
+                        <div class="grid-icon-1"><img src="assets/images/grass-icon.png" class="grid-icon" alt="Grass Icon"></div>
+                        <div class="grid-icon-2"><img src="assets/images/land-icon.png" class="grid-icon" alt="Land Icon"></div>
+                        <div class="grid-icon-3"><img src="assets/images/wall-icon.png" class="grid-icon" alt="Wall Icon"></div>
+                        <div class="grid-icon-4"><img src="assets/images/Water_Drop.svg" class="grid-icon" alt="Water Drop Icon"></div>
+                        <div class="grid-icon-5">
+                            <svg class="grid-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Tractor Icon">
+                                <circle cx="7" cy="16" r="4"/>
+                                <circle cx="19" cy="18" r="2"/>
+                                <path d="M4 12V5h7l1.5 7"/>
+                                <path d="M11 12h9v4"/>
+                                <path d="M17 12V8"/>
+                            </svg>
                         </div>
+
+                        <!-- Services -->
+                        <h3 class="grid-title-1">Lawn Maintenance</h3>
+                        <h3 class="grid-title-2">Land Clearing</h3>
+                        <h3 class="grid-title-3">Retaining Wall Construction</h3>
+                        <h3 class="grid-title-4">Pool Installation</h3>
+                        <h3 class="grid-title-5">Other Services by Request</h3>
                     </div>
                 </div>
             </section>
@@ -96,78 +99,78 @@
                 <div class="gallery column">
                     <h2>Our Work:</h2>
                     <div class="gallery-images row">
-                        <img class="gallery-img" src="assets/images/image1.jpg" alt="Freshly cut grass in a large yard, with trees in the background">
-                        <img class="gallery-img" src="assets/images/image2.jpg" alt="Newly built privacy fence, surrounding a small back yard.">
-                        <img class="gallery-img" src="assets/images/image3.jpg" alt="Small side yard, freshly cut, taken from a sidewalk">
-                        <img class="gallery-img" src="assets/images/image4.jpg" alt="Large, fenced in pasture that has been freshly cut and maintained">
-                        <!-- <img class="gallery-img" src="assets/images/image5.jpg" alt=""> -->
+                        <img class="gallery-img" src="assets/images/image1.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Freshly cut grass in a large yard, with trees in the background">
+                        <img class="gallery-img" src="assets/images/image2.webp" width="480" height="640" loading="lazy" decoding="async" alt="Newly built privacy fence, surrounding a small back yard.">
+                        <img class="gallery-img" src="assets/images/image3.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Small side yard, freshly cut, taken from a sidewalk">
+                        <img class="gallery-img" src="assets/images/image4.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Large, fenced in pasture that has been freshly cut and maintained">
                     </div>
                     <div class="modal">
                         <div class="modal-overlay"></div>
-                        <span class="close">&times;</span>
+                        <span class="close" role="button" aria-label="Close">&times;</span>
                         <img class="modal-content" alt="">
                     </div>
                 </div>
             </section>
 
-
-
             <section id="contact">
                 <div class="column form">
                     <h2>Contact us for any questions, or to get a quote!</h2>
-                    <form class="column form-container" id="contactForm" method="POST" enctype="application/json">
-                        <input type="text" class="form-input fn-input" id="first_name" name="first_name" placeholder="First name (required)" maxlength="15" tabindex="4" required>
-                        <input type="text" class="form-input ln-input" id="last_name" name="last_name" placeholder="Last name" maxlength="15" tabindex="4">
-                        <input class="form-input email-input" type="email" id="email" name="email" placeholder="Email address" maxlength="30" tabindex="4">
-                        <input class="form-input phone-input" type="tel" id="phone" name="phone" pattern="[0-9]{3}-?[0-9]{3}-?[0-9]{4}" placeholder="Phone number (000-000-0000) (required)"  tabindex="4" required>
+                    <form class="column form-container" id="contactForm">
+                        <input type="text" class="form-input fn-input" id="first_name" name="first_name" placeholder="First name (required)" maxlength="15" required>
+                        <input type="text" class="form-input ln-input" id="last_name" name="last_name" placeholder="Last name" maxlength="15">
+                        <input class="form-input email-input" type="email" id="email" name="email" placeholder="Email address" maxlength="30">
+                        <input class="form-input phone-input" type="tel" id="phone" name="phone" pattern="[0-9]{3}-?[0-9]{3}-?[0-9]{4}" placeholder="Phone number (000-000-0000) (required)" required>
                         <div class="column date-input">
                             <label for="date" class="form-label form-label-margin"><strong>Requested Date:</strong><span class="red">*</span></label>
-                            <input class="form-input" type="date" id=date name="date" tabindex="4" required>
+                            <input class="form-input" type="date" id="date" name="date" required>
                         </div>
                         <fieldset class="column service-selection">
                             <legend class="form-label form-label-margin"><strong>Desired Service:</strong></legend>
                             <div class="row center wrap service-alignment">
                                 <div>
-                                    <input type="checkbox" value="Lawn Maintenance" id="lawn_maintenance" name="type_of_service" tabindex="5">
+                                    <input type="checkbox" value="Lawn Maintenance" id="lawn_maintenance" name="type_of_service">
                                     <label class="form-label" for="lawn_maintenance">Lawn Maintenance</label>
                                 </div>
 
                                 <div>
-                                    <input type="checkbox" value="Land Clearing" id="land_clearing" name="type_of_service" tabindex="5">
+                                    <input type="checkbox" value="Land Clearing" id="land_clearing" name="type_of_service">
                                     <label class="form-label" for="land_clearing">Land Clearing</label>
                                 </div>
 
                                 <div>
-                                    <input type="checkbox" value="Retaining Wall" id="retaining_wall" name="type_of_service" tabindex="5">
+                                    <input type="checkbox" value="Retaining Wall" id="retaining_wall" name="type_of_service">
                                     <label class="form-label" for="retaining_wall">Retaining Wall</label>
                                 </div>
 
                                 <div>
-                                    <input type="checkbox" value="Pool Installation" id="pool_installation" name="type_of_service" tabindex="5">
+                                    <input type="checkbox" value="Pool Installation" id="pool_installation" name="type_of_service">
                                     <label class="form-label" for="pool_installation">Pool Installation</label>
                                 </div>
 
                                 <div>
-                                    <input type="checkbox" value="Other Service" id="other_service" name="type_of_service" tabindex="5">
+                                    <input type="checkbox" value="Other Service" id="other_service" name="type_of_service">
                                     <label class="form-label" for="other_service">Other Service (specify in message)</label>
                                 </div>
                             </div>
-
                         </fieldset>
                         <div class="column qs-selection">
                             <div>
-                                <input type="radio" name="desired_service" value="quote" id="quote" tabindex="4" required>
+                                <input type="radio" name="desired_service" value="quote" id="quote" required>
                                 <label class="form-label" for="quote">I want a quote</label>
                             </div>
                             <div>
-                                <input type="radio" name="desired_service" value="schedule_service" id="schedule_service" tabindex="4" required>
+                                <input type="radio" name="desired_service" value="schedule_service" id="schedule_service" required>
                                 <label class="form-label" for="schedule_service">I want to schedule service</label>
                             </div>
-
                         </div>
-                        <textarea class="message-input" id="message" name="message" placeholder="Message (optional)" maxlength="200" tabindex="6"></textarea>
-                        <div id="messageLimit" class="small-text">200/200</div>
-                        <button class="form-btn" type="submit" tabindex="6">Send</button>
+                        <!-- Spam trap: hidden from visitors, bots tend to fill it in -->
+                        <div class="hp" aria-hidden="true">
+                            <label for="company">Company</label>
+                            <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
+                        </div>
+                        <textarea class="message-input" id="message" name="message" placeholder="Message (optional)" maxlength="200"></textarea>
+                        <div id="messageLimit" class="small-text" aria-live="polite">200/200</div>
+                        <button class="form-btn" type="submit">Send</button>
                     </form>
                 </div>
             </section>
@@ -176,22 +179,15 @@
             <footer>
                 <section class="relative">
                     <div class="top-btn">
-                        <a href="javascript:toTop()" tabindex="6"><img src="assets/images/Chevron_Up.svg" class="footer-icon"></a>
+                        <a href="#nav"><img src="assets/images/Chevron_Up.svg" class="footer-icon" alt="Back to top"></a>
                     </div>
-                    <!-- <div class="footer row center">
-                        <div class="top-button">
-                            <a href="javascript:toTop()" tabindex="6"><img src="assets/images/Chevron_Up.svg" class="footer-icon"> Back to top</a>
-                        </div>
-                    </div> -->
                     <div class="footer-text">
                         <p>JCM Lawn Services</p>
-                        <p>Sheperdsville, KY 40165</p>
-                        <p><i class="fa-solid fa-phone"></i> (502) 537-5822</p>
+                        <p>Shepherdsville, KY 40165</p>
+                        <p><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg> (502) 537-5822</p>
                     </div>
                 </section>
             </footer>
         </div>
-        <script src="index.js"></script>
-        <script src="https://kit.fontawesome.com/72494a92d2.js" crossorigin="anonymous"></script>
     </body>
 </html>
