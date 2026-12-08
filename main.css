@@ -244,6 +244,34 @@ textarea {
 }
 
 
+.modal-nav {
+    background-color: rgba(22, 25, 37, 0.5);
+    border: none;
+    border-radius: 8px;
+    color: #EAE0CC;
+    cursor: pointer;
+    font-size: 2rem;
+    padding: 0.5rem 1rem;
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: background-color 0.3s ease;
+    z-index: 1000;
+}
+
+.modal-nav:hover,
+.modal-nav:focus-visible {
+    background-color: #165624;
+}
+
+.modal-prev {
+    left: 2%;
+}
+
+.modal-next {
+    right: 2%;
+}
+
 .modal-overlay {
     position: fixed;
     z-index: 999;
@@ -578,6 +606,19 @@ input::placeholder {
     .close {
         top: 20%;
         right: 5%;
+    }
+
+    .modal-nav {
+        font-size: 1.5rem;
+        padding: 0.25rem 0.6rem;
+    }
+
+    .modal-prev {
+        left: 1%;
+    }
+
+    .modal-next {
+        right: 1%;
     }
 
     input,

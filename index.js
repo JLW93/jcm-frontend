@@ -1,23 +1,52 @@
-// ---------- Gallery modal ----------
+// ---------- Gallery modal (carousel) ----------
 const modal = document.querySelector('.modal');
 const modalImg = modal.querySelector('.modal-content');
+const galleryImgs = [...document.querySelectorAll('.gallery-img')];
+let currentIndex = 0;
+
+const isModalOpen = () => modal.style.display === 'block';
+
+// Show the image at `index`, wrapping around at either end.
+const showImage = (index) => {
+    currentIndex = (index + galleryImgs.length) % galleryImgs.length;
+    const img = galleryImgs[currentIndex];
+    modalImg.src = img.src;
+    modalImg.alt = img.alt;
+};
 
 const closeModal = () => {
     modal.style.display = 'none';
 };
 
-document.querySelectorAll('.gallery-img').forEach((img) => {
+galleryImgs.forEach((img, index) => {
     img.addEventListener('click', () => {
-        modalImg.src = img.src;
-        modalImg.alt = img.alt;
+        showImage(index);
         modal.style.display = 'block';
     });
 });
 
+modal.querySelector('.modal-prev').addEventListener('click', () => showImage(currentIndex - 1));
+modal.querySelector('.modal-next').addEventListener('click', () => showImage(currentIndex + 1));
 modal.querySelector('.close').addEventListener('click', closeModal);
 modal.querySelector('.modal-overlay').addEventListener('click', closeModal);
+
 document.addEventListener('keydown', (e) => {
+    if (!isModalOpen()) return;
     if (e.key === 'Escape') closeModal();
+    else if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+    else if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+});
+
+// Swipe left/right on touch screens.
+let touchStartX = null;
+modal.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].clientX;
+}, { passive: true });
+modal.addEventListener('touchend', (e) => {
+    if (touchStartX === null) return;
+    const deltaX = e.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(deltaX) > 50) showImage(currentIndex + (deltaX < 0 ? 1 : -1));
 });
 
 // ---------- Contact form ----------
